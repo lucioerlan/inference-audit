@@ -1,0 +1,21 @@
+{
+  "batch_id": "84a47b35-6dbb-47fc-9454-f16677e5bc74",
+  "events": [
+    {
+      "event_id": "a1ac89c5-d797-4b9e-8a66-39826363f967",
+      "route": "chat",
+      "outcome": "interrupted",
+      "latency_ms": 938,
+      "input_tokens": 111,
+      "output_tokens": 18
+    },
+    {
+      "event_id": "5df00b1e-995d-4f0b-afcb-a15d88579ddc",
+      "route": "chat",
+      "outcome": "completed",
+      "latency_ms": 1210,
+      "input_tokens": 111,
+      "output_tokens": 72
+    }
+  ]
+}
