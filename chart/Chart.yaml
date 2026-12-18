@@ -1,0 +1,6 @@
+apiVersion: v2
+name: inference-audit
+type: application
+description: Inference metadata ledger with independent receipt verification
+version: 0.1.0
+appVersion: "0.1.0"

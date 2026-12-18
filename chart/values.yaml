@@ -1,0 +1,24 @@
+image:
+  repository: inference-audit
+  tag: "0.1.0"
+  digest: ""
+  pullPolicy: IfNotPresent
+replicas: 2
+existingSecret: inference-audit
+keyRevision: "1"
+writers: 16
+writersPerTenant: 4
+resources:
+  requests: {cpu: 100m, memory: 128Mi}
+  limits: {cpu: "1", memory: 384Mi}
+autoscaling:
+  enabled: false
+  maxReplicas: 4
+  cpuPercent: 70
+network:
+  producerNamespace: inference
+  producerApp: inference-gateway
+  monitorNamespace: monitoring
+  # Documentation network. Override with actual PostgreSQL endpoint CIDRs.
+  databaseCidrs: ["192.0.2.1/32"]
+  databasePort: 5432
