@@ -53,6 +53,10 @@ pub async fn audit(
         .bind(end)
         .fetch_all(&mut *tx)
         .await?;
+        // Bound index work even if unexpected extra IDs were inserted outside the API.
+        if indices.len() > rows.len() * crate::model::MAX_EVENTS {
+            return Err(Failure::Corrupt);
+        }
         let mut index: HashMap<Uuid, i64> = indices.into_iter().collect();
         for row in rows {
             row.verify(keys, tenant)?;
