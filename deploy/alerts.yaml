@@ -1,0 +1,17 @@
+groups:
+  - name: inference-audit
+    rules:
+      - alert: AuditCommitErrors
+        expr: sum(increase(audit_requests_total{code="500"}[5m])) > 0
+        for: 1m
+        labels: {severity: page}
+        annotations:
+          summary: Check ledger integrity and database grants before retrying writes
+      - alert: AuditWriterPressure
+        expr: |
+          (sum(rate(audit_requests_total{code="503"}[5m]))
+          / clamp_min(sum(rate(audit_requests_total[5m])), 0.01)) > 0.02
+        for: 10m
+        labels: {severity: warning}
+        annotations:
+          summary: Compare writer occupancy with tenant lock waits and database capacity

@@ -1,0 +1,33 @@
+services:
+  database:
+    image: postgres:17-bookworm
+    environment:
+      POSTGRES_DB: ledger
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?generate local credentials}
+      AUDIT_PASSWORD: ${AUDIT_PASSWORD:?generate local credentials}
+    volumes:
+      - ledger:/var/lib/postgresql/data
+      - ./migrations/001_ledger.sql:/docker-entrypoint-initdb.d/001.sql:ro
+      - ./deploy/local-role.sql:/docker-entrypoint-initdb.d/002.sql:ro
+    healthcheck:
+      test: ["CMD", "pg_isready", "-h", "127.0.0.1", "-U", "postgres", "-d", "ledger"]
+      interval: 3s
+      timeout: 2s
+      retries: 20
+  audit:
+    build: .
+    depends_on:
+      database:
+        condition: service_healthy
+    user: "${LOCAL_UID:?}:${LOCAL_GID:?}"
+    environment:
+      DATABASE_URL: postgresql://audit_api:${AUDIT_PASSWORD}@database/ledger?sslmode=disable
+      AUDIT_KEYS_FILE: /keys.json
+    volumes:
+      - ./.local/keys.json:/keys.json:ro
+    read_only: true
+    security_opt: [no-new-privileges:true]
+    cap_drop: [ALL]
+    ports: ["127.0.0.1:8080:8080", "127.0.0.1:9090:9090"]
+volumes:
+  ledger: {}
