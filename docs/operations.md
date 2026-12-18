@@ -26,7 +26,7 @@ docker push "$IMAGE_REPOSITORY:0.1.0"
 helm upgrade --install receipts chart --namespace audit \
   --set-string image.repository="$IMAGE_REPOSITORY" \
   --set-string image.digest="$IMAGE_DIGEST" \
-  --set-string network.databaseCidrs[0]="$DATABASE_CIDR" \
+  --set-string "network.databaseCidrs[0]=$DATABASE_CIDR" \
   --set-string network.producerNamespace=inference \
   --set-string network.producerApp=inference-gateway \
   --set-string existingSecret=inference-audit --wait

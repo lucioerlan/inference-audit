@@ -1,3 +1,4 @@
+{{- if and .Values.autoscaling.enabled (lt (int .Values.autoscaling.maxReplicas) (int .Values.replicas)) }}{{ fail "maxReplicas must allow the replica minimum" }}{{ end }}
 {{- if or (lt (int .Values.writersPerTenant) 1) (ge (int .Values.writersPerTenant) (int .Values.writers)) (gt (int .Values.writers) 256) }}
 {{- fail "writersPerTenant must be positive and lower than writers, with at most 256 writers" }}
 {{- end }}
